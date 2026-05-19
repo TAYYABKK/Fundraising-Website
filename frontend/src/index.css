@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm editorial background inspired by luxury landing pages */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(720px 360px at 8% 14%, rgba(98, 56, 22, 0.56), rgba(98, 56, 22, 0) 66%),
+    radial-gradient(680px 380px at 86% 84%, rgba(205, 145, 86, 0.32), rgba(205, 145, 86, 0) 70%),
+    linear-gradient(138deg, #15120f 0%, #3a2516 23%, #86766a 52%, #d2b08b 100%);
+  color: #f7f3ee;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom utility classes */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.transition {
+  transition: all 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Design tokens */
+:root {
+  --ink: #101113;
+  --ivory: #f7f4f0;
+  --muted: #6f675f;
+  --frame: rgba(255, 255, 255, 0.82);
+  --line: rgba(16, 17, 19, 0.16);
+  --accent-gold: #c88e49;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.shell-panel {
+  background: var(--frame);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 24px 70px rgba(17, 12, 10, 0.28);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+}
+
+.card-glass {
+  background: linear-gradient(180deg, rgba(250, 247, 243, 0.98), rgba(244, 239, 232, 0.95));
+  border: 1px solid rgba(16, 17, 19, 0.1);
+  box-shadow: 0 20px 46px rgba(20, 12, 7, 0.16);
+}
+
+.btn-accent {
+  background: linear-gradient(96deg, #101113 0%, #3f2c1c 58%, #b98043 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 26px rgba(20, 10, 4, 0.24);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #121212;
+  line-height: 0.95;
+}
+
+.section-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #5c544d;
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.card-image-overlay {
+  position: relative;
+  overflow: hidden;
+}
+.card-image-overlay img {
+  transition: transform .5s ease;
+}
+.card-image-overlay:hover img {
+  transform: scale(1.06);
+}
